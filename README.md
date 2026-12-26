@@ -207,38 +207,10 @@ git push origin feature/salutation
 
 Le reviewer peut approuver la PR (Approve), puis l'équipe choisit Merge pull request (Create a merge commit) et confirme la fusion. Une approbation réelle nécessite un autre compte GitHub disposant des droits nécessaires ; avec un seul compte, faire une auto-revue sans prétendre avoir reçu une approbation indépendante.
 
-### 10. Nettoyer les branches
+s modifications avant fusion.
+<img width="484" height="196" alt="image" src="https://github.com/user-attachments/assets/69f8a359-b261-4d7e-a9f9-5381d5dddb98" />
+<img width="456" height="261" alt="image" src="https://github.com/user-attachments/assets/8ae80fb5-4ec7-43dd-8191-6b1aa168709e" />
+<img width="460" height="282" alt="image" src="https://github.com/user-attachments/assets/917c7e42-b483-4e69-88c3-64b7915b0b2d" />
 
-Après la fusion, supprimer feature/salutation sur GitHub depuis la PR (si ce n'est pas automatique).
 
-Développeur 1 :
 
-```bash
-git checkout main
-git pull --ff-only origin main
-git branch -d feature/salutation
-git fetch --prune
-git branch -a
-git log --oneline --graph --all
-node app.js
-```
-
-Développeur 2 :
-
-```bash
-git checkout main
-git pull --ff-only origin main
-git branch -d feature/compteur
-git fetch --prune
-```
-
-La branche main contient maintenant les deux fonctionnalités.
-
-## Bonnes pratiques
-
-- Utiliser des branches feature/*, fix/* ou hotfix/*.
-- Écrire des commits clairs : feat:, fix:, docs:, test:.
-- Synchroniser régulièrement avec git fetch.
-- Tester le code avant chaque Pull Request.
-- Faire relire les modifications avant fusion.
-- Supprimer les branches après avoir confirmé leur fusion.
